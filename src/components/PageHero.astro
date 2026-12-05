@@ -1,0 +1,20 @@
+---
+interface Props { eyebrow: string; title: string; lead?: string }
+const { eyebrow, title, lead } = Astro.props;
+---
+
+<section class="ph grain">
+  <div class="wrap">
+    <p class="eyebrow">{eyebrow}</p>
+    <h1>{title}</h1>
+    {lead && <p class="lead">{lead}</p>}
+  </div>
+</section>
+
+<style>
+  .ph { position: relative; isolation: isolate; padding-block: var(--space-5);
+    background: radial-gradient(circle at 90% 0%, #0f7a93, transparent 55%), radial-gradient(circle at 0% 100%, #c8631f44, transparent 50%), var(--water-deep); color: #fff; }
+  h1 { color: #fff; font-size: clamp(2.2rem, 5vw, 3.6rem); max-width: 20ch; }
+  .eyebrow { color: #f0b27f; }
+  .lead { max-width: 58ch; font-size: 1.15rem; color: #d9e6ea; margin: 0; }
+</style>

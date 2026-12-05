@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { POSTS } from '../data/site';
+---
+
+<Base title="Blog | Easy Drill Borehole Services" description="Borehole guides and advice for landowners: costs, drilling steps and water treatment.">
+  <PageHero eyebrow="Blog" title="Borehole guides and advice for landowners" lead="Whether you’re planning a new borehole or solving a problem with an existing one, the right information saves money." />
+  <section class="section wrap grid">
+    {POSTS.map((p) => (
+      <article>
+        <img src={`/images/${p.image}`} alt="" loading="lazy" />
+        <div class="b">
+          <h2><a href={p.href}>{p.title}</a></h2>
+          <p>{p.excerpt}</p>
+          <a href={p.href}>Read the full article →</a>
+        </div>
+      </article>
+    ))}
+  </section>
+</Base>
+
+<style>
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3); }
+  article { background: var(--paper-raised); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-1); }
+  article img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .b { padding: var(--space-3); }
+  h2 { font-size: 1.4rem; }
+  h2 a { color: inherit; text-decoration: none; }
+  p { color: var(--ink-soft); font-size: 0.95rem; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+</style>

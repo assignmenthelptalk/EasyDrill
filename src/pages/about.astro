@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { SITE } from '../data/site';
+
+const team = [
+  { name: 'Peter Mwangi', role: 'Founder', photo: 'mwangipeterheadshot.webp',
+    bio: 'A former banker, Peter spent 10 years working alongside some of the industry’s most established drillers, listening to clients and working with technical experts to solve their water problems. Today he leads every project with honesty, clear communication and care.' },
+  { name: 'Engineer Nicholas Wanjau', role: 'Advisory Team', photo: 'Engineer-nicholas-Wanjau.webp',
+    bio: 'An engineer and systems thinker who has sat on some of the most important boards in Kenya’s corporate world. He brings sound judgment and strategic insight that help Easy Drill grow with integrity and deliver dependable results.' },
+  { name: 'Hillary Kemboi', role: 'Digital Marketing Manager', photo: 'hillaryheadshotaboutuspage.webp',
+    bio: 'With eight years of experience as a photographer and videographer, Hillary knows how to tell a story people remember, and makes sure Easy Drill is visible when clients need us.' },
+];
+---
+
+<Base title="About | Easy Drill Borehole Services" description="Easy Drill Borehole Services drills, repairs, and restores boreholes for homes, farms, and businesses across Kenya.">
+  <PageHero eyebrow="About us" title="Over 10 years of borehole experience you can trust" lead="We drill, repair and restore boreholes for homes, farms and businesses across Kenya." />
+
+  <section class="section wrap story">
+    <h2>Our story</h2>
+    <div class="cols">
+      <div>
+        <p>Easy Drill Borehole Services is a well drilling contractor based in Nakuru City, built on one simple promise: to treat every client’s water project as if it were our own.</p>
+        <p>The company was founded by Peter Mwangi, a former banker who left his career to pursue something he believed in. After quitting banking and finance, Peter spent ten years working alongside some of the most respected and experienced drillers in the industry, learning how to handle borehole projects of every size.</p>
+      </div>
+      <div>
+        <p>In his client-facing role, he listened to all kinds of borehole problems and sat down with technical experts to find the right solution for each one. That taught him that clients need honest advice and clear communication as much as they need a working borehole. He started Easy Drill to deliver exactly that.</p>
+        <p>Together, our team brings over 23 years of combined experience in the sustainable water space. Our track record: 27 boreholes drilled, more than 100 rehabilitated, 47 steel water towers built and 89 pumps installed. Many of our boreholes run between 150 and 250 meters deep, and some go beyond 400.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section team">
+    <div class="wrap">
+      <h2>The management team</h2>
+      <div class="grid">
+        {team.map((m) => (
+          <article>
+            <img src={`/images/${m.photo}`} alt={`Headshot of ${m.name}`} width="160" height="160" loading="lazy" />
+            <h3>{m.name}</h3>
+            <p class="role">{m.role}</p>
+            <p>{m.bio}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap cta">
+    <p>Want to talk about that borehole you’ve been planning? Call or WhatsApp us. Beyond drilling, we offer hydrogeological surveys, pump installation, pump lifting, test pumping, camera inspection, water quality analysis and borehole rehabilitation including flushing, fishing and water treatment.</p>
+    <p><a class="btn btn-primary" href={SITE.phoneHref}>Call {SITE.phoneDisplay}</a> <a class="btn btn-dark" href={SITE.whatsapp} rel="noopener">WhatsApp</a></p>
+  </section>
+</Base>
+
+<style>
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); color: var(--ink-soft); }
+  .team { background: var(--paper-raised); border-block: 1px solid var(--line); }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); margin-top: var(--space-3); }
+  article img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; box-shadow: var(--shadow-1); margin-bottom: var(--space-2); }
+  .role { color: var(--clay-deep); font-weight: 700; margin-bottom: var(--space-1); }
+  article p:last-child { color: var(--ink-soft); font-size: 0.95rem; }
+  .cta { max-width: 760px; }
+  @media (max-width: 860px) { .cols, .grid { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,50 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { SITE } from '../data/site';
+
+export async function getStaticPaths() {
+  const [pages, posts] = await Promise.all([getCollection('pages'), getCollection('posts')]);
+  return [
+    ...pages.map((entry) => ({ entry, kind: 'Page' })),
+    ...posts.map((entry) => ({ entry, kind: 'Blog' })),
+  ].map(({ entry, kind }) => ({
+    params: { slug: entry.data.url.replace(/^\/|\/$/g, '') },
+    props: { entry, kind },
+  }));
+}
+
+const { entry, kind } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const title = d.seoTitle.replace(/\s*»\s*Easy Drill Borehole Services$/, '') + ' | Easy Drill Borehole Services';
+---
+
+<Base title={d.seoTitle || title} description={d.seoDescription || `${d.title} by ${SITE.name}.`} image={d.ogImage || undefined}>
+  <PageHero eyebrow={kind} title={d.title} />
+  <article class="section wrap prose">
+    <Content />
+    <p class="end">
+      <a class="btn btn-primary" href={SITE.phoneHref}>Call {SITE.phoneDisplay}</a>
+      <a class="btn btn-dark" href={SITE.whatsapp} rel="noopener">WhatsApp</a>
+    </p>
+  </article>
+</Base>
+
+<style is:global>
+  .prose { max-width: 780px; }
+  .prose h2 { margin-top: var(--space-4); font-size: clamp(1.5rem, 3vw, 2rem); }
+  .prose h3 { margin-top: var(--space-3); }
+  .prose p, .prose li { color: var(--ink-soft); }
+  .prose ul, .prose ol { padding-left: 1.25rem; margin: 0 0 var(--space-2); }
+  .prose li { margin-bottom: 0.4rem; }
+  .prose img, .prose video.media { width: 100%; height: auto; border-radius: 16px; box-shadow: var(--shadow-1); margin: var(--space-2) 0 0.5rem; background: var(--water-deep); }
+  .prose img + em { display: block; font-size: 0.9rem; color: var(--ink-soft); margin-bottom: var(--space-2); }
+  .prose a.btn { color: #fff; margin: 0.25rem 0 var(--space-2); }
+  .prose a.btn-primary:hover { color: #fff; }
+  .prose table { width: 100%; border-collapse: collapse; margin: var(--space-2) 0; font-size: 0.95rem; display: block; overflow-x: auto; }
+  .prose th, .prose td { text-align: left; padding: 0.6rem 0.8rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .prose th { background: var(--water-deep); color: #fff; }
+  .prose .end { margin-top: var(--space-4); display: flex; gap: var(--space-2); flex-wrap: wrap; }
+</style>

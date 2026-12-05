@@ -1,0 +1,44 @@
+---
+import { NAV, SITE, LOCATIONS } from '../data/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="foot grain">
+  <div class="wrap grid">
+    <div>
+      <p class="name">{SITE.name}</p>
+      <p>Borehole drilling, pump installation, maintenance and water towers across Kenya. Based in {SITE.base}.</p>
+      <p>
+        <a href={SITE.phoneHref}>{SITE.phoneDisplay}</a> ·
+        <a href={SITE.whatsapp} rel="noopener">WhatsApp</a>
+      </p>
+    </div>
+    <nav aria-label="Footer">
+      <p class="head">Explore</p>
+      <ul>{NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+    </nav>
+    <div>
+      <p class="head">We work in</p>
+      <p class="loc">{LOCATIONS.join(' · ')} and neighbouring counties</p>
+      <p class="head">Follow</p>
+      <ul class="inline">
+        {SITE.social.map((s) => <li><a href={s.href} rel="noopener">{s.label}</a></li>)}
+      </ul>
+    </div>
+  </div>
+  <p class="wrap legal">© {year} {SITE.name}. All rights reserved.</p>
+</footer>
+
+<style>
+  .foot { position: relative; background: var(--water-deep); color: #d9e6ea; padding: var(--space-5) 0 var(--space-3); }
+  .grid { position: relative; z-index: 1; display: grid; gap: var(--space-4); grid-template-columns: 1.6fr 1fr 1.4fr; }
+  .name { font: 700 1.5rem var(--font-display); color: #fff; letter-spacing: -0.02em; }
+  .head { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #f0b27f; margin-bottom: 0.5rem; }
+  a { color: #fff; text-underline-offset: 3px; }
+  a:hover { color: #f0b27f; }
+  ul { list-style: none; margin: 0 0 var(--space-2); padding: 0; }
+  .inline { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .loc { color: #b9ccd2; }
+  .legal { position: relative; z-index: 1; margin-top: var(--space-4); padding-top: var(--space-2); border-top: 1px solid rgba(255,255,255,0.15); font-size: 0.85rem; color: #9fb7bf; }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+</style>

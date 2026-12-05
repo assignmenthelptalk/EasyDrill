@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { LOCATIONS, SITE } from '../data/site';
+---
+
+<Base title="Locations | Easy Drill Borehole Services" description="Easy Drill drills and services boreholes in Nakuru, Gilgil, Nyandarua, Laikipia, Thika, Samburu, Machakos, Bomet, Nairobi and Kiambu.">
+  <PageHero eyebrow="Where we work" title="Based in Nakuru, drilling across Kenya" lead="We’ve worked for clients in Nakuru, Bomet, Nyandarua, Narok, Kajiado, Machakos, Meru, Turkana, Samburu, Kericho and other counties." />
+  <section class="section wrap">
+    <ul class="chips">
+      {LOCATIONS.map((l) => <li>{l}</li>)}
+    </ul>
+    <p>Not on the list? Call us. If you’re near Nakuru, chances are we can reach you.</p>
+    <p><a class="btn btn-primary" href={SITE.phoneHref}>Call {SITE.phoneDisplay}</a></p>
+  </section>
+</Base>
+
+<style>
+  .chips { display: flex; flex-wrap: wrap; gap: 0.75rem; list-style: none; padding: 0; margin: 0 0 var(--space-4); }
+  .chips li { padding: 0.6rem 1.2rem; border-radius: 999px; background: var(--paper-raised); box-shadow: var(--shadow-1); font: 700 1.1rem var(--font-display); color: var(--water-deep); }
+</style>

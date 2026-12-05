@@ -1,0 +1,190 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, STATS, SERVICES, TESTIMONIALS, POSTS } from '../data/site';
+
+const features = SERVICES.filter((s) => s.image && ['borehole-drilling', 'borehole-maintenance', 'water-tower-installation'].includes(s.slug));
+---
+
+<Base
+  title="Borehole Drilling Company in Kenya | Easy Drill Borehole Services"
+  description="Easy Drill Borehole Services offers borehole drilling in Kenya, hydrogeological surveys, pump installation, water towers, borehole maintenance & rehabilitation."
+>
+  <section class="hero grain">
+    <img class="bg" src="/images/boreholedrillingeverreadynakuru-2.webp" alt="" fetchpriority="high" />
+    <div class="wrap content">
+      <p class="eyebrow">Borehole drilling · Nakuru, Kenya</p>
+      <h1>We drill. You get water.</h1>
+      <p class="lead">
+        A borehole drilling company in Kenya helping homes, farms, schools, churches and NGOs secure a reliable water supply.
+      </p>
+      <div class="cta">
+        <a class="btn btn-primary" href={SITE.phoneHref}>Call us now</a>
+        <a class="btn btn-ghost" href={SITE.whatsapp} rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats wrap" aria-label="Easy Drill by the numbers">
+    {STATS.map((s) => (
+      <div class="stat">
+        <p class="num">{s.value}</p>
+        <p class="lbl">{s.label}</p>
+      </div>
+    ))}
+  </section>
+
+  <section class="section wrap intro">
+    <div>
+      <p class="eyebrow">Best borehole drilling in Kenya</p>
+      <h2>A borehole only pays for itself when the water keeps coming.</h2>
+    </div>
+    <div class="prose">
+      <p>
+        Whether you farm, run a school or business, or manage an NGO or community water project, a borehole can make a big
+        difference. We’ve drilled 27 boreholes, rehabilitated over 100, installed 89 pumps and built 47 water towers for clients in
+        Nakuru, Bomet, Nyandarua, Narok, Kajiado, Machakos, Meru, Turkana, Samburu, Kericho and other counties.
+      </p>
+      <p>
+        Worried about drilling a dry borehole? A hydrogeological survey shows you where to drill. After the survey report, we help
+        you process the paperwork for your NEMA, WRA, WRUA and county permits where needed.
+      </p>
+      <p>
+        Most boreholes we drill reach 150 to 250 meters, and we’ve gone deeper than 400. Once we strike water, our own pumping
+        equipment measures the yield so you buy the right pump and solar system.
+      </p>
+    </div>
+  </section>
+
+  <section class="section work">
+    <div class="wrap split">
+      <img src="/images/boreholedrillingserviceimagecropped-1.webp" alt="Easy Drill crew drilling a borehole in Nakuru County" loading="lazy" />
+      <div>
+        <p class="eyebrow">Recent work · Nakuru West</p>
+        <h2>210 meters. Estimated 15,000 litres an hour. Delivered 20,000.</h2>
+        <p>
+          We drilled this borehole near Ever Ready, about 5 kilometers from Nakuru City. The survey report estimated 15 cubic meters
+          per hour, but test pumping showed the real yield to be 20,000 liters per hour. The owner sells the surplus, and it has always
+          supplied enough water.
+        </p>
+        <a class="btn btn-dark" href={SITE.phoneHref}>Talk to us about yours</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <p class="eyebrow">What we do</p>
+    <h2>Borehole services we offer</h2>
+    <div class="cards">
+      {features.map((s) => (
+        <article class="card">
+          <img src={`/images/${s.image}`} alt={s.alt} loading="lazy" />
+          <div class="card-body">
+            <h3>{s.name}</h3>
+            <p>{s.summary}</p>
+            {s.href && <p class="rm"><a href={s.href}>Read more →</a></p>}
+          </div>
+        </article>
+      ))}
+    </div>
+    <p class="more"><a class="btn btn-dark" href="/services/">View all services</a></p>
+  </section>
+
+  <section class="section quotes">
+    <div class="wrap">
+      <p class="eyebrow">What our customers say</p>
+      <h2>Straight from the people we’ve worked with</h2>
+      <div class="q-grid">
+        {TESTIMONIALS.map((t) => (
+          <figure>
+            <blockquote>{t.quote}</blockquote>
+            <figcaption>
+              <img src={`/images/${t.photo}`} alt="" width="48" height="48" loading="lazy" />
+              <span><strong>{t.name}</strong><br />{t.role}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <p class="eyebrow">From the blog</p>
+    <h2>Guides for landowners</h2>
+    <div class="cards">
+      {POSTS.map((p) => (
+        <article class="card">
+          <img src={`/images/${p.image}`} alt="" loading="lazy" />
+          <div class="card-body">
+            <h3><a href={p.href}>{p.title}</a></h3>
+            <p>{p.excerpt}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="final grain">
+    <div class="wrap">
+      <h2>Planning to drill a borehole? Let’s talk.</h2>
+      <p>Call {SITE.phoneDisplay} and we’ll help you choose the right service for your water needs.</p>
+      <p class="cta"><a class="btn btn-primary" href={SITE.phoneHref}>Call {SITE.phoneDisplay}</a> <a class="btn btn-ghost" href="/contact/">Contact us</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { position: relative; isolation: isolate; color: #fff; min-height: min(86vh, 760px); display: grid; align-items: end; overflow: hidden; background: var(--water-deep); }
+  .hero .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+  .hero::before { content: ''; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(to top, rgba(7, 50, 61, 0.92) 8%, rgba(7, 50, 61, 0.45) 60%, rgba(7, 50, 61, 0.2)),
+      radial-gradient(circle at 15% 90%, rgba(200, 99, 31, 0.35), transparent 50%); }
+  .hero .content { padding-block: var(--space-6) var(--space-5); }
+  .hero h1 { color: #fff; max-width: 14ch; }
+  .hero .eyebrow { color: #f0b27f; }
+  .lead { max-width: 52ch; font-size: 1.2rem; color: #e4eef1; }
+  .cta { display: flex; gap: var(--space-2); flex-wrap: wrap; margin-top: var(--space-3); }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin-top: calc(var(--space-4) * -1);
+    background: var(--line); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-2); position: relative; z-index: 2; }
+  .stat { background: var(--paper-raised); padding: var(--space-3); text-align: center; }
+  .num { font: 700 clamp(2rem, 5vw, 3.2rem) var(--font-display); letter-spacing: -0.03em; color: var(--clay-deep); margin: 0; line-height: 1.1; }
+  .lbl { margin: 0.25rem 0 0; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft); }
+
+  .intro { display: grid; grid-template-columns: 1fr 1.2fr; gap: var(--space-5); }
+  .prose p { color: var(--ink-soft); }
+
+  .work { background: var(--paper-raised); border-block: 1px solid var(--line); }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); align-items: center; }
+  .split img { border-radius: 16px; box-shadow: var(--shadow-2); width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3); margin-top: var(--space-3); }
+  .card { background: var(--paper-raised); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-1);
+    transition: transform 0.3s var(--ease-spring), box-shadow 0.3s ease; }
+  .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-2); }
+  .card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .card-body { padding: var(--space-3); }
+  .card-body p { color: var(--ink-soft); font-size: 0.95rem; margin: 0; }
+  .card h3 a { color: inherit; text-decoration: none; }
+  .card h3 a:hover { color: var(--clay-deep); }
+  .more { margin-top: var(--space-4); }
+
+  .quotes { background: var(--water-deep); color: #e4eef1; }
+  .quotes h2 { color: #fff; }
+  .quotes .eyebrow { color: #f0b27f; }
+  .q-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3); margin-top: var(--space-3); }
+  figure { margin: 0; padding: var(--space-3); border-radius: 16px; background: rgba(255, 255, 255, 0.07); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12); }
+  blockquote { margin: 0 0 var(--space-2); font-size: 0.98rem; }
+  figcaption { display: flex; gap: 0.75rem; align-items: center; font-size: 0.9rem; }
+  figcaption img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+
+  .final { position: relative; isolation: isolate; text-align: center; padding-block: var(--space-6);
+    background: radial-gradient(circle at 80% 0%, #0f7a93, transparent 55%), radial-gradient(circle at 10% 100%, #c8631f55, transparent 50%), var(--water); color: #fff; }
+  .final h2 { color: #fff; }
+  .final .cta { justify-content: center; }
+
+  @media (max-width: 900px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .intro, .split { grid-template-columns: 1fr; gap: var(--space-3); }
+    .cards, .q-grid { grid-template-columns: 1fr; }
+  }
+</style>
