@@ -1,0 +1,110 @@
+{
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/borehole-drilling-company-in-nakuru/",
+      "destination": "/locations/",
+      "permanent": true
+    },
+    {
+      "source": "/borehole-drilling-company-in-gilgil/",
+      "destination": "/locations/",
+      "permanent": true
+    },
+    {
+      "source": "/borehole-drilling-company-nyandarua/",
+      "destination": "/locations/",
+      "permanent": true
+    },
+    {
+      "source": "/borehole-drilling-company-in-laikipia/",
+      "destination": "/locations/",
+      "permanent": true
+    },
+    {
+      "source": "/borehole-drilling-company-in-thika/",
+      "destination": "/locations/",
+      "permanent": true
+    },
+    {
+      "source": "/borehole-drilling-company-in-samburu/",
+      "destination": "/locations/",
+      "permanent": true
+    },
+    {
+      "source": "/borehole-drilling-company-in-machakos/",
+      "destination": "/locations/",
+      "permanent": true
+    },
+    {
+      "source": "/borehole-drilling-company-in-bomet/",
+      "destination": "/locations/",
+      "permanent": true
+    },
+    {
+      "source": "/borehole-drilling-companies-in-nairobi/",
+      "destination": "/locations/",
+      "permanent": true
+    },
+    {
+      "source": "/borehole-drilling-company-in-kiambu/",
+      "destination": "/locations/",
+      "permanent": true
+    },
+    {
+      "source": "/borehole-pump-lowering/",
+      "destination": "/borehole-maintenance/",
+      "permanent": true
+    },
+    {
+      "source": "/borehole-flushing/",
+      "destination": "/borehole-maintenance/",
+      "permanent": true
+    },
+    {
+      "source": "/borehole-fishing/",
+      "destination": "/borehole-maintenance/",
+      "permanent": true
+    },
+    {
+      "source": "/pump-installation-2/",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/test-pumping/",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/solarization/",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/water-storage-and-distribution/",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/water-tower-installation/",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/borehole-projects/",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/our-gallery/",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/shop/",
+      "destination": "/services/",
+      "permanent": true
+    }
+  ]
+}
